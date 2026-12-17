@@ -2,83 +2,390 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Seja testador do Rodista</title>
     <meta name="description" content="Teste o Rodista: o app que mostra na hora se a corrida de entrega compensa." />
+    <meta name="theme-color" content="#090f16" />
     <meta property="og:title" content="Seja testador do Rodista" />
     <meta property="og:description" content="O app que mostra na hora se a corrida compensa. Teste grátis no Android." />
     <style>
+      :root {
+        --bg: rgb(9 15 22);
+        --surface: rgb(17 27 38);
+        --raised: rgb(24 37 50);
+        --inset: rgb(12 21 31);
+        --border: rgb(35 50 66);
+        --text: rgb(237 244 248);
+        --muted: rgb(156 175 192);
+        --accent: rgb(117 237 189);
+        --accent-hover: rgb(161 244 212);
+        --accent-surface: rgb(16 36 31);
+        --accent-border: rgb(50 83 70);
+        --erro: rgb(252 165 165);
+        --raio: 1.25rem;
+      }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
         margin: 0;
-        background: #0b0f17;
-        color: #e2e8f0;
-        font: 16px/1.6 system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(60rem 36rem at 85% -10%, rgb(117 237 189 / .13), transparent 60%),
+          radial-gradient(40rem 30rem at -10% 40%, rgb(117 237 189 / .05), transparent 60%),
+          var(--bg);
+        background-repeat: no-repeat;
+        color: var(--text);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        padding-bottom: env(safe-area-inset-bottom);
       }
-      main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-      .marca { font-weight: 800; font-size: 1.1rem; color: #34d399; letter-spacing: .02em; }
-      h1 { font-size: 1.9rem; line-height: 1.2; color: #fff; margin: 1rem 0 .75rem; }
-      h2 { font-size: 1.1rem; color: #fff; margin: 2rem 0 .5rem; }
-      p { margin: .5rem 0; }
-      ul { padding-left: 1.2rem; margin: .5rem 0; }
-      li { margin: .35rem 0; }
-      .cta {
-        display: block;
-        text-align: center;
-        background: #34d399;
-        color: #0b0f17;
-        font-weight: 700;
-        font-size: 1.05rem;
-        text-decoration: none;
-        padding: 1rem;
-        border-radius: .75rem;
-        margin: 1.5rem 0 .5rem;
+      a { color: var(--accent); }
+      img { max-width: 100%; }
+      .container { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* Topo */
+      header { padding: 1.75rem 0 0; }
+      .marca { display: block; height: 2.5rem; width: auto; margin: 0 auto; }
+
+      /* Abertura */
+      .abertura { display: grid; gap: 2.5rem; padding: 2.5rem 0 3.5rem; align-items: center; }
+      .selo {
+        display: inline-flex; align-items: center; gap: .5rem;
+        font-size: .85rem; font-weight: 600; color: var(--muted);
+        margin: 0 0 1rem;
       }
-      .cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-      .nota { font-size: .9rem; color: #94a3b8; }
-      .bloco { border: 1px solid #1e293b; border-radius: .75rem; padding: 1rem 1.1rem; margin-top: 1rem; }
-      footer { margin-top: 2.5rem; font-size: .85rem; color: #64748b; }
-      a { color: #34d399; }
+      .selo::before {
+        content: ""; width: .5rem; height: .5rem; border-radius: 50%;
+        background: var(--accent); box-shadow: 0 0 0 4px rgb(117 237 189 / .18);
+      }
+      h1 {
+        font-size: clamp(2.1rem, 7vw, 3.4rem);
+        line-height: 1.08; letter-spacing: -.025em;
+        margin: 0 0 1rem; color: #fff; font-weight: 800;
+      }
+      h1 em { font-style: normal; color: var(--accent); }
+      .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 34rem; }
+
+      /* Formulário */
+      .cartao {
+        background: linear-gradient(180deg, rgb(24 37 50 / .9), rgb(17 27 38 / .9));
+        border: 1px solid var(--border);
+        border-radius: var(--raio);
+        padding: 1.25rem;
+        box-shadow: 0 20px 50px -20px rgb(0 0 0 / .6);
+      }
+      label { display: block; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+      input {
+        width: 100%; font: inherit; font-size: 1.05rem; color: #fff;
+        background: var(--inset); border: 1px solid var(--border);
+        border-radius: .85rem; padding: .9rem 1rem;
+        transition: border-color .15s, box-shadow .15s;
+      }
+      input::placeholder { color: rgb(156 175 192 / .6); }
+      input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(117 237 189 / .2); }
+      input[aria-invalid="true"] { border-color: var(--erro); }
+      .dica { font-size: .88rem; color: var(--muted); margin: .6rem 0 0; }
+      .erro { color: var(--erro); font-size: .95rem; margin: .5rem 0 0; }
+      .erro:empty { display: none; }
+      .botao {
+        display: flex; align-items: center; justify-content: center; gap: .6rem;
+        width: 100%; margin-top: 1rem; padding: 1rem 1.25rem;
+        background: var(--accent); color: rgb(9 15 22);
+        font: inherit; font-weight: 800; font-size: 1.05rem;
+        border: 0; border-radius: .9rem; cursor: pointer; text-decoration: none;
+        transition: background .15s, transform .1s;
+      }
+      .botao:hover { background: var(--accent-hover); }
+      .botao:active { transform: scale(.985); }
+      .botao:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .botao svg { width: 1.3rem; height: 1.3rem; flex: none; }
+      .rodape-form { font-size: .85rem; color: var(--muted); margin: .9rem 0 0; }
+      .rodape-form + .rodape-form { margin-top: .4rem; }
+
+      /* Vitrine: celular com a tela Hoje e, na frente, o cartão da oferta */
+      .vitrine { position: relative; width: min(24rem, 100%); margin: 0 auto; padding-bottom: 1.5rem; }
+      .oferta {
+        position: absolute; left: 3%; bottom: 0; width: 76%;
+        border-radius: 1.1rem; overflow: hidden;
+        transform: rotate(-3deg);
+        box-shadow: 0 30px 60px -15px rgb(0 0 0 / .85), 0 0 0 1px rgb(117 237 189 / .35),
+                    0 0 60px -10px rgb(117 237 189 / .35);
+      }
+      .oferta img { display: block; width: 100%; height: auto; }
+      .celular {
+        width: 66%; margin-left: auto;
+        padding: .55rem; border-radius: 2.4rem;
+        background: linear-gradient(160deg, rgb(50 70 90), rgb(20 30 42));
+        box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .06) inset,
+                    0 0 120px -20px rgb(117 237 189 / .25);
+      }
+      .celular img { display: block; width: 100%; height: auto; border-radius: 1.9rem; }
+      .legenda { text-align: center; font-size: .8rem; color: var(--muted); margin: .75rem 0 0; }
+
+      /* Seções */
+      section { padding: 3rem 0; border-top: 1px solid rgb(35 50 66 / .6); }
+      h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: #fff; margin: 0 0 .5rem; }
+      .sub { color: var(--muted); margin: 0 0 1.75rem; max-width: 36rem; }
+      .grade { display: grid; gap: 1rem; }
+      .item {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--raio); padding: 1.25rem;
+      }
+      .icone {
+        width: 2.75rem; height: 2.75rem; border-radius: .85rem;
+        display: grid; place-items: center;
+        background: var(--accent-surface); border: 1px solid var(--accent-border); color: var(--accent);
+        margin-bottom: .9rem;
+      }
+      .icone svg { width: 1.4rem; height: 1.4rem; }
+      .item h3 { font-size: 1.05rem; color: #fff; margin: 0 0 .3rem; }
+      .item p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+      .lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
+      .lista li { display: flex; gap: .85rem; align-items: flex-start; }
+      .lista svg { flex: none; width: 1.4rem; height: 1.4rem; color: var(--accent); margin-top: .1rem; }
+      .lista strong { color: #fff; }
+      .lista span { color: var(--muted); }
+
+      /* Benefício */
+      .beneficio {
+        border-radius: var(--raio); padding: 1.5rem;
+        background: linear-gradient(135deg, rgb(16 36 31), rgb(17 27 38) 70%);
+        border: 1px solid var(--accent-border);
+      }
+      .numeros { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+      .numero { display: flex; gap: 1rem; align-items: baseline; }
+      .numero b { font-size: 2.6rem; line-height: 1; color: var(--accent); font-weight: 800; letter-spacing: -.03em; min-width: 3.2rem; }
+      .numero p { margin: 0; color: var(--text); }
+      .numero small { display: block; color: var(--muted); font-size: .9rem; }
+
+      /* Passos */
+      .passos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: passo; }
+      .passos li {
+        counter-increment: passo; position: relative;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--raio); padding: 1.1rem 1.25rem 1.1rem 4.1rem;
+      }
+      .passos li::before {
+        content: counter(passo);
+        position: absolute; left: 1.1rem; top: 1.05rem;
+        width: 2rem; height: 2rem; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--accent); color: rgb(9 15 22); font-weight: 800;
+      }
+      .passos strong { display: block; color: #fff; }
+      .passos span { color: var(--muted); font-size: .95rem; }
+
+      .final { text-align: center; }
+      .final .botao { max-width: 22rem; margin: 1.5rem auto 0; }
+
+      footer { padding: 2rem 0 6rem; text-align: center; font-size: .85rem; color: var(--muted); border-top: 1px solid rgb(35 50 66 / .6); }
+
+      /* Barra fixa no celular */
+      .barra {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+        padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom));
+        background: rgb(9 15 22 / .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        transform: translateY(110%); transition: transform .25s ease;
+      }
+      .barra.visivel { transform: none; }
+      .barra .botao { margin: 0; }
+      @media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
+
+      @media (min-width: 48rem) {
+        .grade { grid-template-columns: repeat(3, 1fr); }
+        .numeros { grid-template-columns: 1fr 1fr; }
+        .passos { grid-template-columns: repeat(3, 1fr); }
+        .beneficio { padding: 2rem; }
+      }
+      @media (min-width: 60rem) {
+        header { padding-top: 2.25rem; }
+        .abertura { grid-template-columns: 1.15fr .85fr; gap: 4rem; padding: 4rem 0 5rem; }
+        .vitrine { width: 27rem; }
+        .barra { display: none; }
+        footer { padding-bottom: 2rem; }
+      }
     </style>
   </head>
   <body>
+    <header class="container">
+      <img class="marca" src="rodista-horizontal.png" alt="Rodista" width="850" height="174" />
+    </header>
+
     <main>
-      <div class="marca">Rodista</div>
-      <h1>Cansou de aceitar corrida que não paga?</h1>
-      <p>O Rodista lê a oferta na tela e mostra na hora se a corrida compensa, comparando com a meta que você define. Estou procurando entregadores para testar no Android.</p>
+      <div class="container abertura">
+        <div>
+          <p class="selo">Procurando testadores · Android</p>
+          <h1>Essa corrida <em>compensa?</em> Saiba na hora.</h1>
+          <p class="lead">O Rodista lê a oferta na tela e mostra quanto ela paga por km e por hora, comparando com a meta que você define. Estou procurando entregadores para testar.</p>
 
-      <a class="cta" href="https://wa.me/5521972525151?text=Oi%2C%20quero%20ser%20testador%20do%20Rodista" rel="noopener">Quero testar pelo WhatsApp</a>
-      <p class="nota">Você me manda o Gmail da Play Store do seu celular, eu te libero e envio o link oficial da Google Play.</p>
+          <form id="entrar" class="cartao" novalidate>
+            <label for="gmail">Seu Gmail da Play Store</label>
+            <input id="gmail" name="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="seunome@gmail.com" aria-describedby="dica erro" />
+            <p id="dica" class="dica">Para achar: abra a Play Store e toque na sua foto, no canto de cima. O e-mail aparece embaixo do seu nome.</p>
+            <p id="erro" class="erro" role="alert" aria-live="polite"></p>
+            <button class="botao" type="submit">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Quero testar pelo WhatsApp
+            </button>
+            <p class="rodape-form">O WhatsApp abre com a mensagem pronta, já com o seu Gmail. É só enviar. Eu te libero e mando o link oficial da Google Play. Esta página não guarda o e-mail.</p>
+            <p class="rodape-form"><a id="sem-gmail" href="https://wa.me/5521972525151?text=Oi%2C%20quero%20ser%20testador%20do%20Rodista%2C%20mas%20n%C3%A3o%20sei%20qual%20%C3%A9%20o%20meu%20Gmail%20da%20Play%20Store." rel="noopener">Não sabe qual é o seu Gmail? Me chama que eu te ajudo.</a></p>
+          </form>
+        </div>
 
-      <h2>O que ele faz</h2>
-      <ul>
-        <li>Mostra num cartão quanto a corrida paga por km e por hora.</li>
-        <li>Na e-bike, estima quanto de bateria sobra, pelos km do GPS e pelas subidas.</li>
-        <li>Guarda o histórico de cada turno: km, ganhos, corridas e o mapa da rota.</li>
-      </ul>
-
-      <h2>O que ele não faz</h2>
-      <ul>
-        <li>Não aceita nem recusa corrida por você. Quem decide é você.</li>
-        <li>Não pertence a nenhuma plataforma de entrega.</li>
-        <li>Não tem cadastro. Nome e endereço do cliente não ficam gravados, e seu histórico fica no seu celular.</li>
-      </ul>
-
-      <div class="bloco">
-        <h2 style="margin-top:0">Para os primeiros testadores</h2>
-        <p>Os 12 primeiros que usarem o app por 14 dias ganham acesso vitalício. Depois deles, os 30 próximos que indicarem um amigo que use o app ganham 1 ano.</p>
+        <figure style="margin:0">
+          <div class="vitrine">
+            <div class="celular">
+              <img src="tela-hoje.png" alt="Tela Hoje do Rodista, com o botão Iniciar turno e os quadros de ganhos, distância, duração e velocidade" width="1080" height="1920" />
+            </div>
+            <div class="oferta">
+              <img src="cartao-oferta.png" alt="Cartão do Rodista para uma oferta de exemplo: Compensa, R$ 18,50, 4,2 km, 22 min, R$ 4,40 por km, R$ 50 por hora, bateria suficiente para ida e volta" width="820" height="485" />
+            </div>
+          </div>
+          <figcaption class="legenda">Telas reais do app. O cartão aparece por cima quando chega uma oferta (valores de exemplo).</figcaption>
+        </figure>
       </div>
 
-      <h2>Como funciona o teste</h2>
-      <ul>
-        <li>Só Android, instalado pela Google Play. Não custa nada durante o teste.</li>
-        <li>O Android pede a permissão de acessibilidade: é ela que deixa o app ver o valor e a distância da oferta.</li>
-        <li>Use por duas semanas e me conte o que achou ruim ou faltando.</li>
-      </ul>
+      <section>
+        <div class="container">
+          <h2>O que ele faz</h2>
+          <p class="sub">Três coisas, bem feitas, para você rodar sabendo o que está fazendo.</p>
+          <div class="grade">
+            <article class="item">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h3M16 13l1.5 1.5L20 12"/></svg></div>
+              <h3>Avalia cada oferta</h3>
+              <p>Mostra num cartão quanto a corrida paga por km e por hora, comparando com a sua meta.</p>
+            </article>
+            <article class="item">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2.5"/><path d="M22 11v2M11.5 9.5 9 12h4l-2.5 2.5"/></svg></div>
+              <h3>Cuida da bateria</h3>
+              <p>Na e-bike, estima quanto de bateria sobra, pelos km do GPS e pelas subidas do caminho.</p>
+            </article>
+            <article class="item">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+              <h3>Guarda seus turnos</h3>
+              <p>Histórico de cada turno: km, ganhos, corridas e o mapa da rota.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <a class="cta" href="https://wa.me/5521972525151?text=Oi%2C%20quero%20ser%20testador%20do%20Rodista" rel="noopener">Quero testar pelo WhatsApp</a>
+      <section>
+        <div class="container">
+          <h2>Você continua no controle</h2>
+          <p class="sub">O Rodista só olha a tela e te ajuda a decidir.</p>
+          <ul class="lista">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Não aceita nem recusa corrida.</strong> <span>Quem decide é você, no app da plataforma.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Não pertence a nenhuma plataforma de entrega.</strong> <span>É um app independente.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Não tem cadastro.</strong> <span>Nome e endereço do cliente não ficam gravados, e seu histórico fica no seu celular.</span></div></li>
+          </ul>
+        </div>
+      </section>
 
-      <footer><a href="privacidade.html">Política de Privacidade</a></footer>
+      <section>
+        <div class="container">
+          <div class="beneficio">
+            <h2>Para os primeiros testadores</h2>
+            <p class="sub" style="margin:0">Quem ajuda agora sai na frente.</p>
+            <div class="numeros">
+              <div class="numero"><b>12</b><p>primeiros testadores ganham <strong>acesso vitalício</strong><small>para quem usar o app por 14 dias</small></p></div>
+              <div class="numero"><b>30</b><p>próximos ganham <strong>1 ano</strong><small>para quem indicar um amigo que use o app</small></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2>Como entrar no teste</h2>
+          <p class="sub">Só Android, instalado pela Google Play. Não custa nada durante o teste.</p>
+          <ol class="passos">
+            <li><strong>Mande seu Gmail</strong><span>Pelo botão do WhatsApp, aqui em cima.</span></li>
+            <li><strong>Receba o link da Play</strong><span>Eu te coloco na lista e mando o link oficial do teste.</span></li>
+            <li><strong>Use por 2 semanas</strong><span>E me conte o que achou ruim ou faltando.</span></li>
+          </ol>
+          <p class="dica" style="margin-top:1.25rem">O Android vai pedir a permissão de acessibilidade: é ela que deixa o app ver o valor e a distância da oferta. O app só lê, nunca toca em nada.</p>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="container">
+          <h2>Bora testar?</h2>
+          <p class="sub" style="margin:0 auto">Leva um minuto para entrar.</p>
+          <a class="botao" href="#entrar">Quero testar</a>
+        </div>
+      </section>
     </main>
+
+    <footer class="container">
+      <a href="privacidade.html">Política de Privacidade</a>
+    </footer>
+
+    <div class="barra" id="barra" aria-hidden="true">
+      <a class="botao" href="#entrar" tabindex="-1">Quero testar</a>
+    </div>
+
+    <script>
+      (function () {
+        var NUMERO = "5521972525151";
+        var form = document.getElementById("entrar");
+        var campo = document.getElementById("gmail");
+        var erro = document.getElementById("erro");
+        var barra = document.getElementById("barra");
+        var formato = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        function mostrarErro(texto) {
+          erro.textContent = texto;
+          campo.setAttribute("aria-invalid", texto ? "true" : "false");
+        }
+
+        campo.addEventListener("input", function () {
+          if (erro.textContent) mostrarErro("");
+        });
+
+        form.addEventListener("submit", function (evento) {
+          evento.preventDefault();
+          var email = campo.value.trim().toLowerCase();
+          if (!email) {
+            mostrarErro("Digite o Gmail da sua Play Store.");
+            campo.focus();
+            return;
+          }
+          if (!formato.test(email)) {
+            mostrarErro("Esse e-mail parece incompleto. Confira e tente de novo.");
+            campo.focus();
+            return;
+          }
+          mostrarErro("");
+          var texto = "Oi, quero ser testador do Rodista. Meu Gmail da Play Store é: " + email;
+          window.location.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+        });
+
+        // Botão fixo no rodapé do celular: aparece quando o formulário sai da tela.
+        if ("IntersectionObserver" in window) {
+          var final = document.querySelector(".final");
+          var formVisivel = true;
+          var finalVisivel = false;
+          function atualizar() {
+            barra.classList.toggle("visivel", !formVisivel && !finalVisivel);
+          }
+          new IntersectionObserver(function (entradas) {
+            formVisivel = entradas[0].isIntersecting;
+            atualizar();
+          }).observe(form);
+          new IntersectionObserver(function (entradas) {
+            finalVisivel = entradas[0].isIntersecting;
+            atualizar();
+          }).observe(final);
+        }
+
+        // Ao chegar no formulário pelos botões, já coloca o cursor no campo.
+        document.querySelectorAll('a[href="#entrar"]').forEach(function (link) {
+          link.addEventListener("click", function () {
+            setTimeout(function () { campo.focus({ preventScroll: true }); }, 400);
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
