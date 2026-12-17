@@ -43,7 +43,7 @@
       .container { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
       /* Topo */
-      header { padding: 3.5rem 0 0; }
+      header.container { padding-top: 2.5rem; }
       .marca { display: block; height: 2.5rem; width: auto; margin: 0 auto; }
 
       /* Abertura */
@@ -178,7 +178,7 @@
       .final { text-align: center; }
       .final .botao { max-width: 22rem; margin: 1.5rem auto 0; }
 
-      footer { padding: 2rem 0 6rem; text-align: center; font-size: .85rem; color: var(--muted); border-top: 1px solid rgb(35 50 66 / .6); }
+      footer.container { padding-top: 2rem; padding-bottom: 6rem; text-align: center; font-size: .85rem; color: var(--muted); border-top: 1px solid rgb(35 50 66 / .6); }
 
       /* Barra fixa no celular */
       .barra {
@@ -199,11 +199,11 @@
         .beneficio { padding: 2rem; }
       }
       @media (min-width: 60rem) {
-        header { padding-top: 3.5rem; }
+        header.container { padding-top: 3rem; }
         .abertura { grid-template-columns: 1.15fr .85fr; gap: 4rem; padding-top: 4rem; padding-bottom: 5rem; }
         .vitrine { width: 27rem; }
         .barra { display: none; }
-        footer { padding-bottom: 2rem; }
+        footer.container { padding-bottom: 2rem; }
       }
     </style>
   </head>
