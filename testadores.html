@@ -213,6 +213,23 @@
       .passos strong { display: block; color: #fff; }
       .passos span { color: var(--muted); font-size: .95rem; }
 
+      /* Perguntas frequentes */
+      .faq { display: grid; gap: .75rem; max-width: 44rem; }
+      .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+      .faq details[open] { border-color: var(--accent-border); }
+      .faq summary {
+        list-style: none; cursor: pointer; padding: 1rem 3rem 1rem 1.25rem; position: relative;
+        font-weight: 700; color: #fff;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%);
+        font-size: 1.4rem; font-weight: 400; color: var(--accent);
+      }
+      .faq details[open] summary::after { content: "\2212"; }
+      .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 1rem; }
+      .faq details p { margin: 0; padding: 0 1.25rem 1.1rem; color: var(--muted); }
+
       .final { text-align: center; }
       .final .botao { max-width: 22rem; margin: 1.5rem auto 0; }
 
@@ -366,6 +383,24 @@
             <li><strong>Use por 2 semanas</strong><span>E me conte como foi sua experiência e dê suas sugestões.</span></li>
           </ol>
           <p class="dica" style="margin-top:1.25rem">O Android vai pedir a permissão de acessibilidade: é ela que permite ao app analisar o valor e a distância da oferta. O app somente lê, nunca toca em nada.</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2>Perguntas frequentes</h2>
+          <p class="sub">Ficou alguma dúvida? Me chama no WhatsApp pelo botão lá em cima.</p>
+          <div class="faq">
+            <details><summary>É golpe?</summary><p>Não. O app não pede senha, cartão nem cadastro. Você instala pela Google Play, pelo link oficial do Google para apps em teste. O que eu peço é só o Gmail da sua Play Store, para colocar você na lista de testadores.</p></details>
+            <details><summary>Preciso criar conta?</summary><p>Não. O Rodista não tem cadastro nem login. Seu histórico fica no seu celular.</p></details>
+            <details><summary>O app aceita ou recusa corrida por mim?</summary><p>Nunca. Ele só analisa os dados da oferta na tela e mostra se compensa. Quem decide é você, no app da plataforma.</p></details>
+            <details><summary>Por que o app pede a permissão de acessibilidade?</summary><p>É ela que permite ao app analisar o valor e a distância da oferta na tela. O Android mostra o mesmo aviso para qualquer app que usa essa permissão, mas o Rodista somente lê: não toca em nada.</p></details>
+            <details><summary>O que acontece com os dados do cliente?</summary><p>Nome, endereço e pagamento do cliente aparecem no cartão na hora e não são gravados. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+            <details><summary>Funciona na moto ou no carro?</summary><p>Sim. Você escolhe o veículo: e-bike, moto ou carro, elétricos ou a combustão. A análise da oferta funciona em todos. A estimativa de bateria é pensada para quem roda de e-bike.</p></details>
+            <details><summary>Funciona no iPhone?</summary><p>Ainda não. Por enquanto, somente Android.</p></details>
+            <details><summary>Quanto custa?</summary><p>Não custa nada no período de teste. Os primeiros testadores ganham um benefício: os 12 primeiros que usarem o app por 14 dias ganham acesso vitalício, e os 30 seguintes que indicarem um amigo que use o app ganham 1 ano.</p></details>
+            <details><summary>Por que preciso usar por 14 dias?</summary><p>A Google Play só libera o app para todo mundo depois que ele passa por um teste com pelo menos 12 pessoas durante 14 dias seguidos. Você me ajuda a chegar lá.</p></details>
+          </div>
         </div>
       </section>
 
