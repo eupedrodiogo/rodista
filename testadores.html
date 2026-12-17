@@ -7,7 +7,16 @@
     <meta name="description" content="Teste o Rodista: o app que mostra na hora se a corrida de entrega compensa." />
     <meta name="theme-color" content="#090f16" />
     <meta property="og:title" content="Seja testador do Rodista" />
-    <meta property="og:description" content="O app que mostra na hora se a corrida compensa. Teste grátis no Android." />
+    <meta property="og:description" content="O app que mostra na hora se a corrida compensa. Somente Android, sem custo no período de teste." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eupedrodiogo.github.io/rodista/testadores.html" />
+    <meta property="og:site_name" content="Rodista" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://eupedrodiogo.github.io/rodista/previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rodista: Essa corrida compensa? Cartão de uma oferta de exemplo e o botão Seja testador" />
+    <meta name="twitter:card" content="summary_large_image" />
     <style>
       :root {
         --bg: rgb(9 15 22);
@@ -121,6 +130,35 @@
       .celular img { display: block; width: 100%; height: auto; border-radius: 1.9rem; }
       .legenda { text-align: center; font-size: .8rem; color: var(--muted); margin: .75rem 0 0; }
 
+      /* Celular: só o cartão da oferta, logo depois do título; a vitrine fica para telas largas */
+      .oferta-celular { margin: 0 0 1.75rem; }
+      .oferta-celular .moldura {
+        border-radius: 1rem; overflow: hidden;
+        box-shadow: 0 20px 40px -15px rgb(0 0 0 / .85), 0 0 0 1px rgb(117 237 189 / .35),
+                    0 0 50px -10px rgb(117 237 189 / .3);
+      }
+      .oferta-celular img { display: block; width: 100%; height: auto; }
+      .oferta-celular .legenda { margin-top: .6rem; }
+      .vitrine-figura { display: none; margin: 0; }
+
+      /* Galeria de telas: desliza no celular, quatro colunas no computador */
+      .galeria {
+        list-style: none; margin: 0 -1.5rem; padding: 0 1.5rem .5rem;
+        display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 1rem;
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      }
+      .galeria::-webkit-scrollbar { display: none; }
+      .galeria li { scroll-snap-align: center; margin: 0; }
+      .galeria .tela {
+        padding: .4rem; border-radius: 1.6rem;
+        background: linear-gradient(160deg, rgb(50 70 90), rgb(20 30 42));
+        box-shadow: 0 20px 40px -20px rgb(0 0 0 / .8);
+      }
+      .galeria img { display: block; width: 100%; height: auto; border-radius: 1.25rem; }
+      .galeria figcaption { text-align: center; margin-top: .6rem; font-size: .9rem; color: var(--text); font-weight: 600; }
+      .galeria figcaption span { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+      .deslize { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+
       /* Seções */
       section { padding: 3rem 0; border-top: 1px solid rgb(35 50 66 / .6); }
       h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: #fff; margin: 0 0 .5rem; }
@@ -193,12 +231,16 @@
       @media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
 
       @media (min-width: 48rem) {
+        .galeria { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0; }
+        .deslize { display: none; }
         .grade { grid-template-columns: repeat(3, 1fr); }
         .numeros { grid-template-columns: 1fr 1fr; }
         .passos { grid-template-columns: repeat(3, 1fr); }
         .beneficio { padding: 2rem; }
       }
       @media (min-width: 60rem) {
+        .oferta-celular { display: none; }
+        .vitrine-figura { display: block; }
         header.container { padding-top: 3rem; }
         .abertura { grid-template-columns: 1.15fr .85fr; gap: 4rem; padding-top: 4rem; padding-bottom: 5rem; }
         .vitrine { width: 27rem; }
@@ -219,6 +261,11 @@
           <h1>Essa corrida <em>compensa?</em> Saiba na hora.</h1>
           <p class="lead">O Rodista analisa os dados da oferta na tela e mostra quanto ela paga por km e por hora, comparando com a meta que você definiu. Estou procurando entregadores para testar.</p>
 
+          <figure class="oferta-celular">
+            <div class="moldura"><img src="cartao-oferta.png" alt="Cartão do Rodista para uma oferta de exemplo: Compensa, R$ 18,50, 4,2 km, 22 min, R$ 4,40 por km, R$ 50 por hora, bateria suficiente para ida e volta" width="820" height="485" /></div>
+            <figcaption class="legenda">Tela real do app quando chega uma oferta (valores de exemplo).</figcaption>
+          </figure>
+
           <form id="entrar" class="cartao" novalidate>
             <label for="gmail">Seu Gmail da Play Store</label>
             <input id="gmail" name="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="seunome@gmail.com" aria-describedby="dica erro" />
@@ -233,7 +280,7 @@
           </form>
         </div>
 
-        <figure style="margin:0">
+        <figure class="vitrine-figura">
           <div class="vitrine">
             <div class="celular">
               <img src="tela-hoje.png" alt="Tela Hoje do Rodista, com o botão Iniciar turno e os quadros de ganhos, distância, duração e velocidade" width="1080" height="1920" />
@@ -267,6 +314,20 @@
               <p>Histórico de cada turno: km, ganhos, corridas e o mapa da rota.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2>Por dentro do app</h2>
+          <p class="sub">Telas reais do Rodista, com valores de exemplo.</p>
+          <ul class="galeria">
+            <li><figure style="margin:0"><div class="tela"><img src="app-hoje.webp" alt="Tela Hoje: botão Iniciar turno e quadros de ganhos, distância, duração e velocidade" width="540" height="960" loading="lazy" /></div><figcaption>Hoje<span>O turno na palma da mão</span></figcaption></figure></li>
+            <li><figure style="margin:0"><div class="tela"><img src="app-historico.webp" alt="Tela Histórico: um turno com distância, ganhos, valor por km e bateria gasta" width="540" height="960" loading="lazy" /></div><figcaption>Histórico<span>Cada turno guardado</span></figcaption></figure></li>
+            <li><figure style="margin:0"><div class="tela"><img src="app-resumo.webp" alt="Tela Resumo: ganhos, distância, média por km e média por hora em 7 dias" width="540" height="960" loading="lazy" /></div><figcaption>Resumo<span>Suas médias por km e por hora</span></figcaption></figure></li>
+            <li><figure style="margin:0"><div class="tela"><img src="app-ajustes.webp" alt="Tela Ajustes: bike e bateria, turno e metas, acessibilidade, permissões e ofertas" width="540" height="960" loading="lazy" /></div><figcaption>Ajustes<span>Sua bike, suas metas</span></figcaption></figure></li>
+          </ul>
+          <p class="deslize">Deslize para ver as outras telas →</p>
         </div>
       </section>
 
